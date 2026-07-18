@@ -166,7 +166,9 @@
 
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
-      const target = document.querySelector(this.getAttribute('href'));
+      const href = this.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
       if (target) {
         e.preventDefault();
         const offset = 80;
@@ -260,6 +262,88 @@
         // label.style.display = 'none';
       }
     });
+  });
+
+  /* ============================================================
+     AGE GATE
+     ============================================================ */
+
+  var ageGate = document.getElementById('age-gate');
+  var ageYesBtn = document.getElementById('age-gate-yes');
+  var ageNoBtn = document.getElementById('age-gate-no');
+
+  ageYesBtn && ageYesBtn.addEventListener('click', function () {
+    localStorage.setItem('rb_age_verified', 'true');
+    ageGate.setAttribute('hidden', '');
+    document.body.classList.remove('age-gate-active');
+    // Reveal cookie banner shortly after, if consent not yet decided
+    setTimeout(maybeShowCookieBanner, 300);
+  });
+
+  ageNoBtn && ageNoBtn.addEventListener('click', function () {
+    window.location.href = 'https://www.google.com';
+  });
+
+  /* ============================================================
+     COOKIE CONSENT
+     ============================================================ */
+
+  var COOKIE_CONSENT_KEY = 'rb_cookie_consent'; // 'accepted' | 'declined'
+  var cookieBanner = document.getElementById('cookie-banner');
+  var cookieAcceptBtn = document.getElementById('cookie-accept');
+  var cookieDeclineBtn = document.getElementById('cookie-decline');
+
+  function loadMaps() {
+    document.querySelectorAll('iframe[data-src]').forEach(function (frame) {
+      frame.src = frame.dataset.src;
+      frame.removeAttribute('data-src');
+      frame.removeAttribute('hidden');
+    });
+    document.querySelectorAll('.maps-placeholder').forEach(function (el) {
+      el.setAttribute('hidden', '');
+    });
+  }
+
+  function maybeShowCookieBanner() {
+    var consent = localStorage.getItem(COOKIE_CONSENT_KEY);
+    if (consent === 'accepted') {
+      loadMaps();
+      return;
+    }
+    if (consent === 'declined') {
+      return;
+    }
+    cookieBanner && cookieBanner.removeAttribute('hidden');
+  }
+
+  // If age already verified on load, check cookie consent right away
+  if (localStorage.getItem('rb_age_verified') === 'true') {
+    maybeShowCookieBanner();
+  }
+
+  cookieAcceptBtn && cookieAcceptBtn.addEventListener('click', function () {
+    localStorage.setItem(COOKIE_CONSENT_KEY, 'accepted');
+    loadMaps();
+    cookieBanner.setAttribute('hidden', '');
+  });
+
+  cookieDeclineBtn && cookieDeclineBtn.addEventListener('click', function () {
+    localStorage.setItem(COOKIE_CONSENT_KEY, 'declined');
+    cookieBanner.setAttribute('hidden', '');
+  });
+
+  document.querySelectorAll('.maps-placeholder__btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      localStorage.setItem(COOKIE_CONSENT_KEY, 'accepted');
+      loadMaps();
+      cookieBanner && cookieBanner.setAttribute('hidden', '');
+    });
+  });
+
+  var cookieSettingsLink = document.getElementById('cookie-settings-link');
+  cookieSettingsLink && cookieSettingsLink.addEventListener('click', function (e) {
+    e.preventDefault();
+    cookieBanner && cookieBanner.removeAttribute('hidden');
   });
 
 })();

@@ -6,6 +6,26 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div id="age-gate" class="age-gate">
+  <div class="age-gate__box">
+    <img src="images/logo-new.png" alt="The Roundabout logo" class="age-gate__logo">
+    <p class="age-gate__question">Are you 18 years or older?<br><span class="age-gate__nl">Ben je 18 jaar of ouder?</span></p>
+    <p class="age-gate__note">You must be 18+ to enter this website.<br><span class="age-gate__nl">Je moet 18+ zijn om deze website te bekijken.</span></p>
+    <div class="age-gate__actions">
+      <button id="age-gate-yes" class="btn btn-gold">Yes, I'm 18+ / Ja</button>
+      <button id="age-gate-no" class="btn btn-outline">No / Nee</button>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    if (localStorage.getItem('rb_age_verified') === 'true') {
+      document.getElementById('age-gate').setAttribute('hidden', '');
+    } else {
+      document.body.classList.add('age-gate-active');
+    }
+  })();
+</script>
 <nav class="nav" id="nav">
   <div class="nav__inner">
     <a href="index.html" class="nav__logo">
@@ -75,9 +95,14 @@
 
 <!-- Map -->
 <div class="contact-map-full">
+  <div class="maps-placeholder">
+    <p>Map hidden until cookies are accepted.<br><span class="age-gate__nl">Kaart verborgen totdat cookies zijn geaccepteerd.</span></p>
+    <button class="btn btn-outline btn-small maps-placeholder__btn" type="button">Accept &amp; load map</button>
+  </div>
   <iframe
-    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2487.6!2d5.7065!3d50.8526!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c0e9b4f33d27f7%3A0x805870fc3a48c306!2sBrusselsestraat%20146%2C%206211%20PJ%20Maastricht!5e0!3m2!1sen!2snl!4v1700000000000!5m2!1sen!2snl"
-    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map The Roundabout">
+    class="maps-iframe"
+    data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2487.6!2d5.7065!3d50.8526!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c0e9b4f33d27f7%3A0x805870fc3a48c306!2sBrusselsestraat%20146%2C%206211%20PJ%20Maastricht!5e0!3m2!1sen!2snl!4v1700000000000!5m2!1sen!2snl"
+    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map The Roundabout" hidden>
   </iframe>
   <a class="map-directions" href="https://www.google.com/maps/dir/?api=1&destination=Brusselsestraat+146+Maastricht" target="_blank" rel="noopener">Get Directions</a>
 </div>
@@ -122,9 +147,23 @@
       <div class="footer__col"><h4>Visit</h4><p>Brusselsestraat 146</p><p>6211 PJ Maastricht</p></div>
       <div class="footer__col"><h4>Language</h4><a href="#">NL</a><a href="contact.html">EN</a></div>
     </div>
-    <div class="footer__bottom"><span>2024 The Roundabout Maastricht</span><span>Brusselsestraat 146 6211 PJ Maastricht</span></div>
+    <div class="footer__bottom">
+      <span>© 2026 The Roundabout Maastricht</span>
+      <span>Brusselsestraat 146, 6211 PJ Maastricht</span>
+      <span><a href="privacy.html">Colofon</a> · <a href="#" id="cookie-settings-link">Cookie settings</a></span>
+    </div>
   </div>
 </footer>
+<div id="cookie-banner" class="cookie-banner" hidden>
+  <div class="cookie-banner__text">
+    <p>We only use cookies to show the Google Maps location on this site. They're only set if you accept.<br>
+    <span class="age-gate__nl">We gebruiken alleen cookies om de Google Maps locatie te tonen. Deze worden alleen geplaatst als je akkoord gaat.</span></p>
+  </div>
+  <div class="cookie-banner__actions">
+    <button id="cookie-accept" class="btn btn-gold btn-small" type="button">Accept / Akkoord</button>
+    <button id="cookie-decline" class="btn btn-outline btn-small" type="button">Decline / Weigeren</button>
+  </div>
+</div>
 <script src="js/main.js"></script>
 </body>
 </html>

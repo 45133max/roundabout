@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy &amp; Colofon — The Roundabout Maastricht</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="age-gate" class="age-gate">
+  <div class="age-gate__box">
+    <img src="images/logo-new.png" alt="The Roundabout logo" class="age-gate__logo">
+    <p class="age-gate__question">Are you 18 years or older?<br><span class="age-gate__nl">Ben je 18 jaar of ouder?</span></p>
+    <p class="age-gate__note">You must be 18+ to enter this website.<br><span class="age-gate__nl">Je moet 18+ zijn om deze website te bekijken.</span></p>
+    <div class="age-gate__actions">
+      <button id="age-gate-yes" class="btn btn-gold">Yes, I'm 18+ / Ja</button>
+      <button id="age-gate-no" class="btn btn-outline">No / Nee</button>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    if (localStorage.getItem('rb_age_verified') === 'true') {
+      document.getElementById('age-gate').setAttribute('hidden', '');
+    } else {
+      document.body.classList.add('age-gate-active');
+    }
+  })();
+</script>
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">
+      <img src="images/logo-new.png" alt="The Roundabout Logo" class="nav__logo-img"><span class="nav__logo-text"><span>The Roundabout</span></span>
+    </a>
+    <div class="nav__links">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="gallery.html">Gallery</a>
+      <a href="menu.html">Menu</a><a href="brands.html">Brands</a>
+      <a href="products.html">Products</a><a href="contact.html">Contact</a>
+    </div>
+    <a href="#" class="nav__lang">NL</a>
+    <button class="nav__hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav__overlay"></div>
+<nav class="nav__mobile">
+  <button class="nav__mobile__close">x</button>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="gallery.html">Gallery</a>
+  <a href="menu.html">Menu</a><a href="brands.html">Brands</a>
+  <a href="products.html">Products</a><a href="contact.html">Contact</a>
+  <a href="#" class="nav__mobile__lang">NL</a>
+</nav>
+
+<section class="page-hero page-hero--solid">
+  <div class="page-hero__inner">
+    <img class="page-hero__logo" src="images/logo-new.png" alt="The Roundabout logo">
+    <div class="section__label">Legal</div>
+    <h1 class="section__title">Privacy &amp; Colofon</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section__inner" style="max-width:820px;">
+
+    <div class="section__label" style="margin-bottom:16px;">Colofon</div>
+    <p class="section__body">
+      This website is operated by:<br>
+      <strong>Papeby Beheer B.V.</strong> (B.V. / besloten vennootschap), trading as <strong>The Roundabout</strong><br>
+      Brusselsestraat 146, 6211 PJ Maastricht, The Netherlands<br>
+      KvK (Chamber of Commerce) number: 69832455<br>
+      BTW (VAT) number: [BTW_NUMBER]<br>
+      Email: <a href="mailto:info@theroundabout.nl">info@theroundabout.nl</a><br>
+      Phone: <a href="tel:0438552886">043 855 2886</a>
+    </p>
+
+    <div class="section__label" style="margin-top:48px;margin-bottom:16px;">Privacy Statement</div>
+    <p class="section__body">
+      This privacy statement explains what personal data The Roundabout collects through this website, why, and what rights you have. This site processes as little personal data as possible.
+    </p>
+
+    <p class="section__body"><strong>What we collect</strong><br>
+      If you use the contact form, we collect the name, email address, and message you enter, solely to respond to your enquiry. We do not use this data for marketing and do not sell or share it with third parties, except where legally required.
+    </p>
+
+    <p class="section__body"><strong>Legal basis</strong><br>
+      We process contact form data based on your consent (submitting the form) and our legitimate interest in responding to enquiries about the business.
+    </p>
+
+    <p class="section__body"><strong>Retention</strong><br>
+      Contact form messages are kept only as long as needed to handle your enquiry, and are deleted afterwards unless we are legally required to retain them longer.
+    </p>
+
+    <p class="section__body"><strong>Cookies &amp; Google Maps</strong><br>
+      This site uses one third-party embed — Google Maps, to show our location. Google Maps only loads, and only sets cookies, after you actively accept this via the cookie banner shown on the site. If you decline, no map cookies are set and a static placeholder is shown instead. See Google's own privacy policy for how Google processes data: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>. We do not use any analytics or advertising cookies.
+    </p>
+
+    <p class="section__body"><strong>Your rights</strong><br>
+      Under the AVG/GDPR you have the right to access, correct, or delete your personal data, to object to or restrict our processing of it, and to data portability. To exercise any of these rights, contact us at <a href="mailto:info@theroundabout.nl">info@theroundabout.nl</a>. You also have the right to lodge a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens), <a href="https://www.autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener">autoriteitpersoonsgegevens.nl</a>.
+    </p>
+
+    <p class="section__body"><strong>Security</strong><br>
+      We take reasonable technical and organizational measures to protect the personal data we process against loss or unauthorized access.
+    </p>
+
+    <p class="section__body" style="color:rgba(240,235,225,0.5);font-size:0.85rem;margin-top:32px;">
+      Last updated: 18 July 2026
+    </p>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__top">
+      <div><span class="footer__brand">The Roundabout</span>
+        <p class="footer__tagline">Open every day from 09:00 until midnight.</p>
+      </div>
+      <div class="footer__col"><h4>Navigate</h4><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="brands.html">Brands</a></div>
+      <div class="footer__col"><h4>Visit</h4><p>Brusselsestraat 146</p><p>6211 PJ Maastricht</p></div>
+      <div class="footer__col"><h4>Language</h4><a href="#">NL</a><a href="privacy.html">EN</a></div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 The Roundabout Maastricht</span>
+      <span>Brusselsestraat 146, 6211 PJ Maastricht</span>
+      <span><a href="privacy.html">Colofon</a> · <a href="#" id="cookie-settings-link">Cookie settings</a></span>
+    </div>
+  </div>
+</footer>
+<div id="cookie-banner" class="cookie-banner" hidden>
+  <div class="cookie-banner__text">
+    <p>We only use cookies to show the Google Maps location on this site. They're only set if you accept.<br>
+    <span class="age-gate__nl">We gebruiken alleen cookies om de Google Maps locatie te tonen. Deze worden alleen geplaatst als je akkoord gaat.</span></p>
+  </div>
+  <div class="cookie-banner__actions">
+    <button id="cookie-accept" class="btn btn-gold btn-small" type="button">Accept / Akkoord</button>
+    <button id="cookie-decline" class="btn btn-outline btn-small" type="button">Decline / Weigeren</button>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
